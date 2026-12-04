@@ -31,10 +31,10 @@ def get_transforms():
 def get_datasets(data_path=config.DATA_PATH):
     train_transform, test_transform = get_transforms()
     train_data = datasets.ImageFolder(
-        os.path.join(data_path, "train"), transform=train_transform
+        os.path.join(data_path, "/train"), transform=train_transform
     )
     test_data = datasets.ImageFolder(
-        os.path.join(data_path, "test"), transform=test_transform
+        os.path.join(data_path, "/test"), transform=test_transform
     )
     return train_data, test_data
 

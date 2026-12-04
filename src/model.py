@@ -1,6 +1,5 @@
 import torch
 import torch.nn as nn
-from torchsummary import summary
 
 import config
 
@@ -103,6 +102,8 @@ class Net(nn.Module):
 
 
 if __name__ == "__main__":
+    from torchsummary import summary
+
     dummy = (3, config.IMAGE_SIZE, config.IMAGE_SIZE)
     model = Net().to(config.DEVICE)
     summary(model, input_size=dummy)
