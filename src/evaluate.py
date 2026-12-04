@@ -9,7 +9,7 @@ def eval_fn(model, dataloader, device, criterion):
     total = 0
 
     with torch.no_grad():
-        for _, (data, label) in enumerate(tqdm(dataloader)):
+        for _, (data, label) in enumerate(tqdm(dataloader, desc="Evaluating", leave=False)):
             data, label = data.to(device), label.to(device)
 
             output = model(data)

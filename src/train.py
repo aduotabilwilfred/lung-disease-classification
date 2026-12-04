@@ -7,7 +7,7 @@ def train_fn(model, train_loader, optimizer, device, criterion):
     correct = 0
     total = 0
 
-    for _, (data, label) in enumerate(tqdm(train_loader)):
+    for _, (data, label) in enumerate(tqdm(train_loader, desc="Training", leave=False)):
         data, label = data.to(device), label.to(device)
 
         optimizer.zero_grad()

@@ -45,6 +45,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(args.model_save_path)), exist_ok=True)
 
     for epoch in range(args.epochs):
+        print(f"Epoch {epoch + 1}/{args.epochs}")
         train_accuracy, train_loss = train_fn(
             model, train_loader, optimizer, config.DEVICE, loss_fn
         )
