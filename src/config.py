@@ -3,7 +3,7 @@ import torch
 
 # Paths
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_PATH = os.environ.get("DATA_PATH", " ")
+DATA_PATH = "/kaggle/input/tolgadincer/labeled-chest-xray-images/chest-xray"
 MODEL_DIR = os.path.join(BASE_DIR, "models")
 MODEL_SAVE_PATH = os.environ.get(
     "MODEL_SAVE_PATH", os.path.join(MODEL_DIR, "best_model.pth")
