@@ -15,6 +15,10 @@ def get_transforms():
     train_transform = transforms.Compose([
         transforms.Resize(config.IMAGE_SIZE),
         transforms.CenterCrop(config.IMAGE_SIZE),
+        transforms.ColorJitter(
+            brightness=config.COLOR_JITTER_BRIGHTNESS, contrast=config.COLOR_JITTER_CONTRAST, 
+            saturation=config.COLOR_JITTER_SATURATION, hue=config.COLOR_JITTER_HUE
+        ),
         transforms.ToTensor(),
         transforms.Normalize(mean=config.NORM_MEAN, std=config.NORM_STD),
     ])
