@@ -43,9 +43,9 @@ def main():
 
     best_test_accuracy = 0.0
     os.makedirs(os.path.dirname(os.path.abspath(args.model_save_path)), exist_ok=True)
-
+    
     for epoch in range(args.epochs):
-        print(f"Epoch {epoch + 1}/{args.epochs}")
+        print(f"Starting Epoch {epoch + 1}/{args.epochs}")
         train_accuracy, train_loss = train_fn(
             model, train_loader, optimizer, config.DEVICE, loss_fn
         )
@@ -55,9 +55,9 @@ def main():
         scheduler.step()
 
         print(
-            f"Epoch {epoch + 1}/{args.epochs} "
-            f"Train Accuracy: {train_accuracy:.4f} Train Loss: {train_loss:.4f} "
-            f"Test Accuracy: {test_accuracy:.4f} Test Loss: {test_loss:.4f}"
+            f"Epoch {epoch + 1}/{args.epochs} |"
+            f"Train Accuracy: {train_accuracy:.2f}% | Train Loss: {train_loss:.2f} |"
+            f"Test Accuracy: {test_accuracy:.2f}% | Test Loss: {test_loss:.2f}"
         )
 
         if test_accuracy > best_test_accuracy:
